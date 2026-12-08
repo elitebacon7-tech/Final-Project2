@@ -25,6 +25,8 @@ let currentIsSaved = false;
 let editingId = null;
 let toastTimer = null;
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 function getTodayString() {
   const today = new Date();
   const month = String(today.getMonth() + 1).padStart(2, "0");
@@ -62,6 +64,10 @@ function joinWithAnd(items) {
     return items[0];
   }
   return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+}
+
+function scrollToElement(element) {
+  element.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth" });
 }
 
 function showToast(message) {
@@ -254,12 +260,12 @@ function showDream(dream, isSaved) {
   }
 
   resultsSection.classList.remove("hidden");
-  resultsSection.scrollIntoView({ behavior: "smooth" });
+  scrollToElement(resultsSection);
   resultsSection.focus({ preventScroll: true });
 }
 
 function goToForm() {
-  document.getElementById("record").scrollIntoView({ behavior: "smooth" });
+  scrollToElement(document.getElementById("record"));
   titleInput.focus({ preventScroll: true });
 }
 
@@ -298,6 +304,7 @@ editEntryButton.addEventListener("click", function () {
 });
 
 dateInput.value = getTodayString();
+
 const dreamList = document.getElementById("dream-list");
 const searchInput = document.getElementById("search-input");
 const emotionFilter = document.getElementById("emotion-filter");
@@ -312,6 +319,8 @@ const cancelDeleteButton = document.getElementById("cancel-delete-button");
 const exportButton = document.getElementById("export-button");
 const importButton = document.getElementById("import-button");
 const importInput = document.getElementById("import-input");
+const journalSection = document.getElementById("journal");
+const journalHeading = document.getElementById("journal-heading");
 
 const STORAGE_KEY = "dreamscape-dreams";
 let dreamToDelete = null;
@@ -471,220 +480,10 @@ function createDreamCard(dream) {
   return card;
 }
 
+function goToJournal() {
+  scrollToElement(journalSection);
+  journalHeading.focus({ preventScroll: true });
+}
+
 function startEditing(id) {
-  const dream = loadDreams().find(function (item) { return item.id === id; });
-  if (!dream) {
-    return;
-  }
-
-  editingId = id;
-  titleInput.value = dream.title;
-  dateInput.value = dream.date;
-  descriptionInput.value = dream.description;
-  for (const input of emotionInputs) {
-    input.checked = input.value === dream.emotion;
-  }
-
-  formModeText.textContent = 'Editing "' + dream.title + '". Click Explore My Dream to update its reflection, then save your changes.';
-  cancelEditButton.classList.remove("hidden");
-  resultsSection.classList.add("hidden");
-  goToForm();
-}
-
-function resetForm() {
-  dreamForm.reset();
-  dateInput.value = getTodayString();
-  editingId = null;
-  currentDream = null;
-  currentIsSaved = false;
-  setFieldError(titleInput, titleError, "");
-  setFieldError(descriptionInput, descriptionError, "");
-  emotionError.textContent = "";
-  formModeText.textContent = "Describe your dream in as much detail as you remember. Fields marked with * are required.";
-  cancelEditButton.classList.add("hidden");
-}
-
-function askToDelete(dream) {
-  dreamToDelete = dream.id;
-  deleteDialogText.textContent = '"' + dream.title + '" will be permanently removed from your journal.';
-  deleteDialog.showModal();
-}
-
-function confirmDelete() {
-  deleteDream(dreamToDelete);
-
-  if (editingId === dreamToDelete) {
-    resetForm();
-  }
-  if (currentDream && currentDream.id === dreamToDelete) {
-    resultsSection.classList.add("hidden");
-    currentDream = null;
-  }
-
-  dreamToDelete = null;
-  deleteDialog.close();
-  renderDreamArchive();
-  showToast("Dream deleted.");
-}
-
-function countValues(values) {
-  const counts = {};
-  for (const value of values) {
-    counts[value] = (counts[value] || 0) + 1;
-  }
-  return counts;
-}
-
-function sortByCount(counts) {
-  return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
-}
-
-function addStat(number, label) {
-  const item = createElement("li");
-  item.append(createElement("strong", "", number), label);
-  patternStats.append(item);
-}
-
-function renderPatterns(dreams) {
-  patternStats.replaceChildren();
-  symbolChart.replaceChildren();
-
-  if (dreams.length === 0) {
-    addStat("0", "dreams recorded so far. Patterns will appear as your journal grows.");
-    chartTitle.classList.add("hidden");
-    return;
-  }
-
-  const emotionCounts = countValues(dreams.map(function (dream) { return dream.emotion; }));
-  const topEmotion = sortByCount(emotionCounts)[0];
-
-  let allSymbols = [];
-  for (const dream of dreams) {
-    allSymbols = allSymbols.concat(dream.symbols);
-  }
-  const symbolCounts = countValues(allSymbols);
-  const symbolsByCount = sortByCount(symbolCounts);
-
-  const thisMonth = getTodayString().slice(0, 7);
-  const monthCount = dreams.filter(function (dream) { return dream.date.slice(0, 7) === thisMonth; }).length;
-
-  addStat(String(dreams.length), dreams.length === 1 ? "dream recorded" : "dreams recorded");
-  addStat(topEmotion, "is your most frequently selected emotion");
-  if (symbolsByCount.length > 0) {
-    const topSymbol = symbolsByCount[0];
-    addStat(topSymbol, "appears in " + symbolCounts[topSymbol] + " of your dreams");
-  } else {
-    addStat("None yet", "no symbols recognised so far");
-  }
-  addStat(String(monthCount), monthCount === 1 ? "dream recorded this month" : "dreams recorded this month");
-
-  if (symbolsByCount.length === 0) {
-    chartTitle.classList.add("hidden");
-    return;
-  }
-  chartTitle.classList.remove("hidden");
-
-  const highest = symbolCounts[symbolsByCount[0]];
-  for (const name of symbolsByCount.slice(0, 8)) {
-    const row = createElement("li", "bar-row");
-    row.append(createElement("span", "", name));
-    const track = createElement("span", "bar-track");
-    track.setAttribute("aria-hidden", "true");
-    const fill = createElement("span", "bar-fill");
-    fill.style.display = "block";
-    fill.style.width = (symbolCounts[name] / highest) * 100 + "%";
-    track.append(fill);
-    row.append(track);
-    row.append(createElement("span", "", String(symbolCounts[name])));
-    symbolChart.append(row);
-  }
-}
-
-function exportJournal() {
-  const dreams = loadDreams();
-  if (dreams.length === 0) {
-    showToast("There are no dreams to export yet.");
-    return;
-  }
-  const file = new Blob([JSON.stringify(dreams, null, 2)], { type: "application/json" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(file);
-  link.download = "dreamscape-journal.json";
-  link.click();
-  URL.revokeObjectURL(link.href);
-  showToast("Journal exported.");
-}
-
-function importJournal(file) {
-  const reader = new FileReader();
-
-  reader.addEventListener("load", function () {
-    try {
-      const imported = JSON.parse(reader.result);
-      if (!Array.isArray(imported)) {
-        throw new Error("Not a list of dreams");
-      }
-
-      const dreams = loadDreams();
-      const existingIds = dreams.map(function (dream) { return dream.id; });
-      let added = 0;
-
-      for (const item of imported) {
-        if (isValidDream(item) && !existingIds.includes(item.id)) {
-          item.symbols = analyzeDream(item.description).map(function (match) { return match.symbol.name; });
-          dreams.push(item);
-          existingIds.push(item.id);
-          added = added + 1;
-        }
-      }
-
-      saveAllDreams(dreams);
-      renderDreamArchive();
-      showToast(added === 1 ? "1 dream imported." : added + " dreams imported.");
-    } catch (error) {
-      showToast("That file could not be read as a Dreamscape journal.");
-    }
-  });
-
-  reader.readAsText(file);
-}
-
-saveButton.addEventListener("click", function () {
-  if (!currentDream) {
-    return;
-  }
-  const wasEditing = editingId !== null;
-  saveDream(currentDream);
-  resetForm();
-  resultsSection.classList.add("hidden");
-  renderDreamArchive();
-  document.getElementById("journal").scrollIntoView({ behavior: "smooth" });
-  showToast(wasEditing ? "Your changes have been saved." : "Dream saved to your journal.");
-});
-
-cancelEditButton.addEventListener("click", function () {
-  resetForm();
-  resultsSection.classList.add("hidden");
-});
-
-searchInput.addEventListener("input", renderDreamArchive);
-emotionFilter.addEventListener("change", renderDreamArchive);
-
-confirmDeleteButton.addEventListener("click", confirmDelete);
-cancelDeleteButton.addEventListener("click", function () {
-  dreamToDelete = null;
-  deleteDialog.close();
-});
-
-exportButton.addEventListener("click", exportJournal);
-importButton.addEventListener("click", function () {
-  importInput.click();
-});
-importInput.addEventListener("change", function () {
-  if (importInput.files.length > 0) {
-    importJournal(importInput.files[0]);
-  }
-  importInput.value = "";
-});
-
-renderDreamArchive();
+  const dream = loadDreams().find(function
