@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="UTF-8">
+  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<title>Dreamscape | An Interactive Dream Journal</title>
+  
+<meta name="description" content="Dreamscape is a private dream journal for recording dreams, exploring possible symbolic meanings, and noticing recurring themes.">
+  
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+<a class="skip-link" href="#main">Skip to main content</a>
+  
+<div class="sky" aria-hidden="true">
+    
+<div class="stars"></div>
+    
+<div class="mist mist-1"></div>
+    
+<div class="mist mist-2"></div>
+  
+</div>
+  
+<header class="site-header">
+    
+<a href="#home" class="logo">
+      
+<span class="logo-moon" aria-hidden="true">☾</span> Dreamscape
+    
+</a>
+    
+<nav aria-label="Main navigation">
+      
+<ul class="nav-links">
+        
+<li><a href="#record">Record a Dream</a></li>
+        
+<li><a href="#journal">My Journal</a></li>
+      
+</ul>
+    
+</nav>
+  
+</header>
+  
+<main id="main">
+    
+<section id="home" class="hero" aria-labelledby="home-heading">
+      
+<p class="hero-eyebrow">Dreamscape · An interactive dream journal</p>
+      
+<h1 id="home-heading" class="hero-title">Where do your dreams take you?</h1>
+      
+<p class="hero-text">
+        
+A quiet space to remember your dreams, explore their symbolism,
+        
+and discover the stories your mind creates while you sleep.
+      
+</p>
+      
+<div class="hero-actions">
+        
+<a href="#record" class="btn btn-primary">Record a Dream</a>
+        
+<a href="#journal" class="btn btn-ghost">Explore My Journal</a>
+      
+</div>
+    
+</section>
+    
+<section id="record" class="panel" aria-labelledby="record-heading">
+      
+<h2 id="record-heading">Record a Dream</h2>
+      
+<p class="panel-intro" id="form-mode-text">
+        
+Describe your dream in as much detail as you remember. Fields marked with * are required.
+      
+</p>
+      
+<form id="dream-form" novalidate>
+        
+<div class="field">
+          
+<label for="dream-title">Dream Title *</label>
+          
+<input type="text" id="dream-title" name="title" maxlength="100"
+                 
+placeholder="e.g. The Endless Ocean" aria-describedby="title-error">
+          
+<p class="error-message" id="title-error"></p>
+        
+</div>
+        
+<div class="field">
+          
+<label for="dream-date">Dream Date</label>
+          
+<input type="date" id="dream-date" name="date">
+        
+</div>
+        
+<div class="field">
+          
+<label for="dream-description">What happened in your dream? *</label>
+          
+<textarea id="dream-description" name="description" rows="8"
+                    
+placeholder="I was flying above a dark ocean when suddenly I began falling. I could see a house floating in the distance..."
+                    
+aria-describedby="description-hint description-error"></textarea>
+          
+<p class="hint" id="description-hint">
+            
+Tip: mention places, people, animals, objects and actions. Dreamscape looks for these to find symbols.
+          
+</p>
+          
+<p class="error-message" id="description-error"></p>
+        
+</div>
+        
+<fieldset class="field emotion-fieldset" aria-describedby="emotion-error">
+          
+<legend>How did the dream make you feel? *</legend>
+          
+<div class="emotion-grid">
+            
+<label class="emotion-card">
+              
+<input type="radio" name="emotion" value="Peaceful">
+              
+<span class="emotion-icon" aria-hidden="true">🕊️</span>
+              
+<span class="emotion-name">Peaceful</span>
+              
+<span class="emotion-check" aria-hidden="true">✓</span>
+            
+</label>
+            
+<label class="emotion-card">
+              
+<input type="radio" name="emotion" value="Happy">
+              
+<span class="emotion-icon" aria-hidden="true">☀️</span>
+              
+<span class="emotion-name">Happy</span>
+              
+<span class="emotion-check" aria-hidden="true">✓</span>
+            
+</label>
+            
+<label class="emotion-card">
+              
+<input type="radio" name="emotion" value="Excited">
+              
+<span class="emotion-icon" aria-hidden="true">✨</span>
+              
+<span class="emotion-name">Excited</span>
+              
+<span class="emotion-check" aria-hidden="true">✓</span>
+            
+</label>
+            
+<label class="emotion-card">
+              
+<input type="radio" name="emotion" value="Confused">
+              
+<span class="emotion-icon" aria-hidden="true">🌀</span>
+              
+<span class="emotion-name">Confused</span>
+              
+<span class="emotion-check" aria-hidden="true">✓</span>
+            
+</label>
+            
+<label class="emotion-card">
+              
+<input type="radio" name="emotion" value="Anxious">
+              
+<span class="emotion-icon" aria-hidden="true">🌫️</span>
+              
+<span class="emotion-name">Anxious</span>
+              
+<span class="emotion-check" aria-hidden="true">✓</span>
+            
+</label>
+            
+<label class="emotion-card">
+              
+<input type="radio" name="emotion" value="Afraid">
+              
+<span class="emotion-icon" aria-hidden="true">🌑</span>
+              
+<span class="emotion-name">Afraid</span>
+              
+<span class="emotion-check" aria-hidden="true">✓</span>
+            
+</label>
+            
+<label class="emotion-card">
+              
+<input type="radio" name="emotion" value="Sad">
+              
+<span class="emotion-icon" aria-hidden="true">🌧️</span>
+              
+<span class="emotion-name">Sad</span>
+              
+<span class="emotion-check" aria-hidden="true">✓</span>
+            
+</label>
+            
+<label class="emotion-card">
+              
+<input type="radio" name="emotion" value="Curious">
+              
+<span class="emotion-icon" aria-hidden="true">🔭</span>
+              
+<span class="emotion-name">Curious</span>
+              
+<span class="emotion-check" aria-hidden="true">✓</span>
+            
+</label>
+          
+</div>
+          
+<p class="error-message" id="emotion-error"></p>
+        
+</fieldset>
+        
+<div class="form-actions">
+          
+<button type="submit" class="btn btn-primary">Explore My Dream</button>
+          
+<button type="button" class="btn btn-ghost hidden" id="cancel-edit-button">Cancel Editing</button>
+        
+</div>
+      
+</form>
+    
+</section>
+    
+<section id="results" class="panel results hidden" aria-labelledby="results-heading" tabindex="-1">
+      
+<h2 id="results-heading">Your Dream Reflection</h2>
+      
+<div class="result-block">
+        
+<h3>Dream Summary</h3>
+        
+<div class="summary" id="result-summary"></div>
+      
+</div>
+      
+<div class="result-block">
+        
+<h3>Your Dream</h3>
+        
+<p class="dream-full-text" id="result-description"></p>
+      
+</div>
+      
+<div class="result-block">
+        
+<h3>Recognized Symbols</h3>
+        
+<ul class="tag-list" id="result-symbols"></ul>
+      
+</div>
+      
+<div class="result-block">
+        
+<h3>Possible Symbolic Meanings</h3>
+        
+<div class="meaning-list" id="result-meanings"></div>
+      
+</div>
+      
+<div class="result-block">
+        
+<h3>Emotion-Based Reflection</h3>
+        
+<div class="reflection" id="result-reflection"></div>
+      
+</div>
+      
+<div class="result-block">
+        
+<h3>Questions to Reflect On</h3>
+        
+<ul class="question-list" id="result-questions"></ul>
+      
+</div>
+      
+<p class="disclaimer">
+        
+Dreamscape offers symbolic interpretations for personal reflection and creativity.
+        
+Dream meanings are subjective and are not psychological diagnoses or predictions.
+      
+</p>
+      
+<div class="form-actions">
+        
+<button type="button" class="btn btn-primary" id="save-button">Save Dream</button>
+        
+<button type="button" class="btn btn-ghost" id="edit-entry-button">Edit This Dream</button>
+        
+<a href="#journal" class="btn btn-ghost" id="back-to-journal-link">Back to My Journal</a>
+      
+</div>
+    
+</section>
+    
+<section id="journal" class="panel" aria-labelledby="journal-heading">
+      
+<h2 id="journal-heading" tabindex="-1">My Dream Journal</h2>
+      
+<p class="panel-intro">
+        
+Your dreams are saved only in this browser, on this device. They are not uploaded or synced,
+        
+and clearing your browser data will erase them. Use "Export Journal" to keep a backup.
+      
+</p>
+      
+<section class="patterns" id="patterns" aria-labelledby="patterns-heading">
+        
+<h3 id="patterns-heading">Your Dream Patterns</h3>
+        
+<ul class="stat-list" id="pattern-stats"></ul>
+        
+<h4 class="chart-title" id="chart-title">How often each symbol appears</h4>
+        
+<ul class="bar-chart" id="symbol-chart" aria-labelledby="chart-title"></ul>
+      
+</section>
+      
+<div class="archive-controls">
+        
+<div class="field">
+          
+<label for="search-input">Search by title or description</label>
+          
+<input type="search" id="search-input" placeholder="e.g. ocean">
+        
+</div>
+        
+<div class="field">
+          
+<label for="emotion-filter">Filter by emotion</label>
+          
+<select id="emotion-filter">
+            
+<option value="All">All emotions</option>
+            
+<option value="Peaceful">Peaceful</option>
+            
+<option value="Happy">Happy</option>
+            
+<option value="Excited">Excited</option>
+            
+<option value="Confused">Confused</option>
+            
+<option value="Anxious">Anxious</option>
+            
+<option value="Afraid">Afraid</option>
+            
+<option value="Sad">Sad</option>
+            
+<option value="Curious">Curious</option>
+          
+</select>
+        
+</div>
+      
+</div>
+      
+<p class="hint" id="journal-count" aria-live="polite"></p>
+      
+<ul class="dream-list" id="dream-list"></ul>
+      
+<div class="form-actions backup-actions">
+        
+<button type="button" class="btn btn-ghost btn-small" id="export-button">Export Journal</button>
+        
+<button type="button" class="btn btn-ghost btn-small" id="import-button">Import Journal</button>
+        
+<input type="file" id="import-input" accept=".json,application/json" class="hidden">
+      
+</div>
+    
+</section>
+  
+</main>
+  
+<dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
+    
+<h2 id="delete-dialog-title">Delete this dream?</h2>
+    
+<p id="delete-dialog-text">This cannot be undone.</p>
+    
+<div class="form-actions">
+      
+<button type="button" class="btn btn-danger" id="confirm-delete-button">Delete</button>
+      
+<button type="button" class="btn btn-ghost" id="cancel-delete-button" autofocus>Keep It</button>
+    
+</div>
+  
+</dialog>
+  
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+<footer class="site-footer">
+    
+<p>Dreamscape · A university final project · Built with HTML, CSS and JavaScript</p>
+  
+</footer>
+  
+<script src="dream-symbols.js"></script>
+  
+<script src="script.js"></script>
+</body>
+</html>
