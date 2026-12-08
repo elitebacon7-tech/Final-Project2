@@ -1,4 +1,20 @@
-```css
+:root {
+  --midnight: #101426;
+  --deep-purple: #242044;
+  --lavender: #a99ad6;
+  --lilac: #d8c9f0;
+  --moonlight: #f3edf9;
+  --dusty-blue: #7185b5;
+  --violet: #6f5cc4;
+  --error: #ffb3b3;
+  --danger: #c2415a;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(216, 201, 240, 0.22);
+  --field-bg: rgba(16, 20, 38, 0.7);
+  --radius: 18px;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
 :root {
   --midnight: #101426;
   --deep-purple: #242044;
