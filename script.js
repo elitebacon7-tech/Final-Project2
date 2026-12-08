@@ -304,7 +304,6 @@ editEntryButton.addEventListener("click", function () {
 });
 
 dateInput.value = getTodayString();
-Part 2 of 2 goes directly below Part 1, in the same script.js file.
 
 const dreamList = document.getElementById("dream-list");
 const searchInput = document.getElementById("search-input");
